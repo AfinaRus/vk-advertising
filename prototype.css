@@ -1,0 +1,58 @@
+/* Prototype geometry only. Colours, typography and control appearance come from
+   the original saved Mail stylesheet and its existing Mail/VKUI classes. */
+[hidden] { display: none !important; }
+dialog:not([open]) { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body { margin: 0; }
+#demo-root {
+  max-width: 640px;
+  margin-inline: auto;
+  height: calc(100dvh - 56px - var(--demo-dock-height, 0px));
+  overflow: auto;
+  position: relative;
+}
+.webview-mobile-header { position: sticky; top: 0; z-index: 2; }
+#demo-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline: 16px; }
+#mail-list .js-letter-list-item { cursor: pointer; }
+#mail-list .lonqTIR { flex: 1; min-width: 0; }
+#mail-list .lonqTIQ { display: flex; align-items: center; justify-content: center; }
+#mail-list .lonqTI6, #mail-list .lonqT0r { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#letter .vkuiGroup, #ad-sheet .vkuiGroup, #compose-form { padding: 20px; }
+#letter-body p { margin-block: 16px; }
+#footer { position: fixed; inset: auto 0 0; height: 56px; max-width: 640px; margin-inline: auto; }
+#mascot-dock {
+  position: fixed;
+  left: max(16px, calc((100vw - 640px) / 2 + 16px));
+  bottom: 64px;
+  height: 96px;
+  display: flex;
+  align-items: flex-start;
+  z-index: 4;
+}
+#mascot { width: 76px; height: 96px; padding: 0; }
+#mascot img { display: block; width: 72px; height: 90px; }
+#mascot-dock > div { display: flex; align-items: center; }
+#ad-overlay { position: fixed; inset: 0; z-index: 10; }
+#ad-scrim { position: absolute; inset: 0; }
+#ad-sheet {
+  position: absolute;
+  inset: auto 0 0;
+  height: auto;
+  max-height: calc(100dvh - 80px);
+  max-width: 640px;
+  margin-inline: auto;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#dismiss-sheet { position: absolute; top: 8px; right: 8px; }
+#dismiss-sheet, #dismiss-cat { min-width: 44px; min-height: 44px; }
+#ad-title { padding-right: 24px; }
+#offer { width: 100%; }
+#compose-dialog { position: fixed; width: min(100%, 640px); max-height: 90dvh; padding: 0; border: 0; }
+#compose-dialog input, #compose-dialog textarea, #search { width: 100%; box-sizing: border-box; }
+#compose-form label { display: block; }
+#compose-form button { margin: 8px 8px 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #mascot img { animation: mascot-arrival 220ms ease-out; }
+  @keyframes mascot-arrival { from { transform: translateY(12px); } to { transform: translateY(0); } }
+}
